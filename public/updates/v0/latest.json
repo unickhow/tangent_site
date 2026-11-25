@@ -1,13 +1,13 @@
 {
-  "version": "0.18.1",
-  "notes": "Settings are now sorted into five categories, one page at a time. The view cube no longer covers the bars at the top of the 3D view in a narrow window, and the right-hand tabs fit in English.",
-  "notes_zh_tw": "設定改成五個分類，一次顯示一頁。視窗縮小時，視角方塊不再蓋住 3D 視窗上方的工具列，右側的標籤在英文介面下也放得下。",
-  "pub_date": "2026-11-23T17:17:38Z",
+  "version": "0.19.0",
+  "notes": "You can now continue from any older version in a new project: pick it in History and the original stays as it is. The old in-project Branch is gone.",
+  "notes_zh_tw": "現在可以從歷史中的任一版本在新專案中繼續，原專案維持不變。原本在同一個專案內的「分支」已移除。",
+  "pub_date": "2026-11-25T15:36:53Z",
   "minimum_system_version": "12.0",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVUJrbW8yN0haY0QzZ05PT2piQkorN1JYN1ZWeGpqUytONnAxbFUwdGx5bVFWMzE0VVpDY21TckQxQzdPbEtPMHdZMGY5anVwU0laNUxrUzBjVFc4aWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NDU0MjE0CWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4xOC4xCnYwM3UrSzc5ek9MWnNIMW93aHFucjM5RmE1WVdzMVRCVjlOUVcvVHRiK2ZabEFDS2EwNzVNeFJMY3hML0VKa2g3RFZScGYvRHpSbzh0aEhLZkNYRUN3PT0K",
-      "url": "https://download.nicraft.co/tangent/Tangent_0.18.1_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVVArRS9yYUNVRXVML05OZXprdHQrOFR4MnpEMlpqMUxXNUg1SExFdXhQSnVWNEZEZU5tU0R3dzk5bnpmNFZOc2w3RkszSXJnRWM2NEQxR29LRWRKVEFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjIwOTcyCWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4xOS4wCkYzdXAxRHdMazkrdGpCZ004L2hnTkxIc2NpcG54WTRCeDJsczRLTGgveUtBMENJRkp3Q0Q5SGpVK0dzUFdqQUNvbEJOZnpldTJQdnc5MU1Da3p0MUFnPT0K",
+      "url": "https://download.nicraft.co/tangent/Tangent_0.19.0_aarch64.app.tar.gz"
     }
   }
 }
