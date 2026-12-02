@@ -23,6 +23,14 @@ const year = 2026;
         <a href={p.url} hreflang={t.htmlLang}><img src={p.icon} width="40" height="40" alt="" loading="lazy" /><span><strong>{p.name}</strong>{p.blurb}</span></a>
       ))}
     </nav>
-    <p class="fine">© {year} Nicraft. {t.footer.rights} {t.footer.trademark}</p>
+  </div>
+  <div class="footer-parent">
+    <div class="parent-inner">
+      <a class="parent-brand" href={t.footer.parent.url}>
+        <img src={t.footer.parent.icon} width="36" height="36" alt="" loading="lazy" />
+        <span><small>{t.footer.parent.made}</small><strong>{t.footer.parent.name}</strong></span>
+      </a>
+      <p class="fine">© {year} nicraft. {t.footer.rights} {t.footer.trademark}</p>
+    </div>
   </div>
 </footer>

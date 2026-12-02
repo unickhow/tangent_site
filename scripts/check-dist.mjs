@@ -71,7 +71,7 @@ for (const [locale, file] of [...Object.entries(pages), ...legal.map(([n, f]) =>
   const html = readFileSync(file, 'utf8');
   const base = locale.startsWith('zh-tw') ? '/zh-tw/' : '/';
   check(html.includes(`href="${base}privacy/"`) && html.includes(`href="${base}terms/"`) && html.includes('mailto:contact@nicraft.co'), `${locale}: footer links to privacy, terms and contact`);
-  check(html.includes('© 2026 Nicraft.'), `${locale}: footer credits Nicraft`);
+  check(html.includes('© 2026 nicraft.'), `${locale}: footer credits nicraft`);
 }
 for (const f of ['dist/robots.txt', 'dist/sitemap-index.xml', 'dist/sitemap-0.xml', 'dist/og-en.png', 'dist/og-zh-tw.png']) check(existsSync(f), `${f} exists`);
 check(readFileSync('dist/sitemap-0.xml', 'utf8').includes('hreflang="zh-TW"'), 'sitemap lists hreflang alternates');
