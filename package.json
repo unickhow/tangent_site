@@ -14,10 +14,16 @@
     "@astrojs/sitemap": "3.7.4",
     "@fontsource-variable/geist": "5.3.0",
     "@fontsource-variable/geist-mono": "5.3.0",
+    "@nicraft/cookie-consent": "file:vendor/nicraft-cookie-consent-0.1.0.tgz",
     "astro": "6.4.8",
     "three": "0.173.0"
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@nicraft/liquid-glass": "file:vendor/nicraft-liquid-glass-0.1.0.tgz"
+    }
   }
 }

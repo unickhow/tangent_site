@@ -558,8 +558,9 @@ html:not(.js) .how-caption { display: none; }
 .footer-row { display: grid; gap: 12px; max-width: 1280px; margin: 0 auto; font-size: 0.92rem; color: var(--hero-muted); }
 .footer-row .brand { justify-self: start; min-height: 0; color: var(--hero-fg); }
 .footer-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
-.footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--hero-fg); text-decoration: none; }
-.footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-links :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; color: var(--hero-fg); text-decoration: none; }
+.footer-links button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.footer-links :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-row .fine { max-width: 75ch; font-size: 0.8rem; }
 /* Nicraft's other apps */
 .footer-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 32px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--hero-fg) 14%, transparent); }
@@ -779,3 +780,10 @@ html:not(.js) .how-caption { display: none; }
   .js [data-reveal] { opacity: 1; transform: none; }
   [class*="brand-mark-"] path { opacity: 1; fill-opacity: 1; stroke-dashoffset: 0; }
 }
+
+/* The links inside the cookie banner are moved in by script; keep them from flashing as plain text. */
+nicraft-cookie-consent:not(:defined) { display: none; }
+/* Cookie banner. Frosted glass (Safari, Firefox) is a light warm tint with a little blur; where lib/liquid-backdrop.ts
+   works (Chromium) the blur is replaced by the lens filter, so the page behind stays sharp and bends at the rim. */
+nicraft-cookie-consent { --nc-cc-fallback-bg: rgb(30 14 6 / .5); --nc-cc-fallback-blur: 10px; }
+nicraft-cookie-consent[data-real-glass]:not(.nc-lg-on) .nc-cc { -webkit-backdrop-filter: none; backdrop-filter: url(#nc-glass) saturate(1.3); }

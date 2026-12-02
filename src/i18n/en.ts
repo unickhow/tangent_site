@@ -228,6 +228,7 @@ export const en = {
     tagline: 'Point at the model, talk it into shape.',
     label: 'Legal and contact',
     contact: 'Contact: ',
+    cookies: 'Cookie settings',
     // Nicraft's other apps. url is the app's site in this page's language; icon is the app's own
     // icon (from its project), 128px for a 40px slot.
     more: { label: 'More from Nicraft', items: [{ name: 'Bangs', url: 'https://bangs.nicraft.co/', icon: '/products/bangs.png', blurb: 'Your MacBook notch, put to work.' }] },

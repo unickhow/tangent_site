@@ -83,18 +83,43 @@ const jsonLd = page !== 'home' ? null : {
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
-    {import.meta.env.PROD && (
-      <script is:inline>
-        (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "z5bf3ey6ef");
-      </script>
-    )}
   </head>
   <body>
+    {/* Early in <body> so keyboard users reach the banner without tabbing through the page. */}
+    <nicraft-cookie-consent locale={locale} variant="floating">
+      <a href={`${t.path}privacy/`}>{t.legal.privacy.title}</a>
+    </nicraft-cookie-consent>
     <slot />
+    <script>
+      import { getConsent } from '@nicraft/cookie-consent';
+      import { liquidBackdrop } from '../lib/liquid-backdrop';
+
+      // The banner only records the choice; Clarity (the one cookie-setting script) loads only after Accept.
+      const el = document.querySelector('nicraft-cookie-consent')!;
+      // No `background` option: the package's WebGL glass can only refract a picture we draw, never the page.
+      // Instead the banner's CSS glass gets a real lens in Chromium (live page, bent by an SVG displacement
+      // map); other browsers keep frosted glass. See lib/liquid-backdrop.ts.
+      liquidBackdrop(el);
+
+      let loaded = false;
+      const loadClarity = () => {
+        if (loaded || !import.meta.env.PROD) return;
+        loaded = true;
+        const w = window as any;
+        w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.clarity.ms/tag/z5bf3ey6ef';
+        document.head.appendChild(s);
+      };
+      if (getConsent() === 'accepted') loadClarity();
+      document.addEventListener('nicraft-consent', (e) => {
+        if ((e as CustomEvent).detail.choice === 'accepted') loadClarity();
+      });
+
+      // Footer "Cookie settings": clear the choice and ask again.
+      document.querySelector('[data-cookie-settings]')?.addEventListener('click', () => el.reset());
+    </script>
     <script>
       // Reveal sections as they scroll in. Without JS (or with reduced motion) everything is simply visible.
       const els = document.querySelectorAll('[data-reveal]');

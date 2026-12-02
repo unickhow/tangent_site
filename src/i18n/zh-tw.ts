@@ -223,6 +223,7 @@ export const zhTW: Dict = {
     tagline: '指著模型，邊聊邊改。',
     label: '法律資訊與聯絡方式',
     contact: '聯絡我們：',
+    cookies: 'Cookie 設定',
     more: { label: 'Nicraft 的其他產品', items: [{ name: 'Bangs', url: 'https://bangs.nicraft.co/zh-tw/', icon: '/products/bangs.png', blurb: '讓瀏海變成順手的控制台。' }] },
     rights: '保留所有權利。',
     trademark:
