@@ -7,12 +7,12 @@ import Base from '../layouts/Base.astro';
 import Mark from './Mark.astro';
 import Footer from './Footer.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
+import LangSwitch from './LangSwitch.astro';
 import { dicts, type LegalDoc, type Locale } from '../i18n';
 
 interface Props { locale: Locale; doc: LegalDoc }
 const { locale, doc } = Astro.props;
 const t = dicts[locale];
-const other = dicts[t.lang_switch.target as Locale];
 const files = import.meta.glob<{ Content: any; frontmatter: { updated: string | Date } }>('../legal/*.md', { eager: true });
 const { Content, frontmatter } = files[`../legal/${doc}.${locale}.md`];
 const date = new Date(frontmatter.updated);
@@ -25,7 +25,7 @@ const updated = new Intl.DateTimeFormat(t.htmlLang, { dateStyle: 'long', timeZon
     <a class="brand" href={t.path} aria-label={t.legal.back}><Mark size={30} /><span>Tangent</span></a>
     <div class="header-actions">
       <ThemeSwitch t={t.theme} />
-      <a class="lang" href={`${other.path}${doc}/`} hreflang={other.htmlLang} lang={other.htmlLang} aria-label={t.lang_switch.aria}>{t.lang_switch.label}</a>
+      <LangSwitch locale={locale} sub={`${doc}/`} />
     </div>
   </header>
 

@@ -8,6 +8,7 @@ import Icon from './Icon.astro';
 import GetTangent from './GetTangent.astro';
 import Footer from './Footer.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
+import LangSwitch from './LangSwitch.astro';
 import PointDemo from './PointDemo.astro';
 import { dicts, type Locale } from '../i18n';
 import { release } from '../lib/release';
@@ -16,7 +17,6 @@ import { MEDIA_BASE } from '../lib/media';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = dicts[locale];
-const other = dicts[t.lang_switch.target as Locale];
 
 // Story order: the promise (pointing at what to change), the problem and a turn of the app,
 // pointing instead of describing (what sets Tangent apart), how it works, what you can do,
@@ -39,7 +39,7 @@ const nav = [
     </nav>
     <div class="header-actions">
       <ThemeSwitch t={t.theme} />
-      <a class="lang" href={other.path} hreflang={other.htmlLang} lang={other.htmlLang} aria-label={t.lang_switch.aria}>{t.lang_switch.label}</a>
+      <LangSwitch locale={locale} />
       <a class="btn btn-primary btn-sm" href="#get">{t.cta}</a>
     </div>
   </header>

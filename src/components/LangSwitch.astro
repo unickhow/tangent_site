@@ -1,0 +1,10 @@
+---
+// Both languages side by side, the current one filled in, as on Grapplet's header. `sub` keeps the page.
+import { dicts, type Locale } from '../i18n';
+interface Props { locale: Locale; sub?: string }
+const { locale, sub = '' } = Astro.props;
+---
+<div class="seg" role="group" aria-label={locale === 'en' ? 'Language' : '語言'}>
+  <a href={dicts.en.path + sub} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+  <a href={dicts['zh-tw'].path + sub} hreflang="zh-TW" lang="zh-TW" aria-current={locale === 'zh-tw' ? 'true' : undefined}>繁中</a>
+</div>

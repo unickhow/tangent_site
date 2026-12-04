@@ -171,47 +171,54 @@ p { text-wrap: pretty; }
 .skip:focus { top: 12px; }
 
 /* ---------- Header ---------- */
+/* Grapplet's floating pill; the colours follow what is behind it (hero, then page) */
 .site-header {
-  position: fixed; inset: 0 0 auto 0; z-index: 50;
-  display: flex; align-items: center; gap: 24px;
-  padding: 14px var(--gutter);
-  transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  position: fixed; inset: 14px 0 auto; z-index: 50;
+  width: min(1100px, 100% - 28px); height: 56px; margin-inline: auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 10px 0 16px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hero-fg) 18%, transparent);
+  background: color-mix(in srgb, var(--hero) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
 }
-.site-header.is-stuck {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  backdrop-filter: saturate(1.4) blur(14px);
-  box-shadow: 0 1px 0 var(--line);
-}
+.site-header.is-stuck { border-color: var(--line); background: color-mix(in srgb, var(--bg) 62%, transparent); }
 .brand {
   display: inline-flex; align-items: center; gap: 8px;
   font-weight: 650; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none;
   min-height: 44px;
 }
 .site-nav { display: flex; gap: 4px; margin-inline: auto; }
-.site-nav a, .lang {
+.site-nav a {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
   border-radius: 999px; text-decoration: none; font-size: 0.92rem; color: var(--fg-muted);
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
-.site-nav a:hover, .lang:hover { background: var(--line); color: var(--fg); }
+.site-nav a:hover { background: var(--line); color: var(--fg); }
 .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .site-nav + .header-actions { margin-left: 0; }
-.lang { min-width: 44px; justify-content: center; font-weight: 500; color: var(--fg); }
+/* Language: both side by side, the current one filled (LangSwitch.astro), as on Grapplet */
+.seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; }
+.seg a { display: grid; place-items: center; min-width: 36px; height: 28px; padding: 0 9px; border-radius: 999px; font-size: 12.5px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; color: var(--fg-muted); }
+.seg a[aria-current] { background: var(--fg); color: var(--bg); }
 /* The bar's controls keep their size and never wrap; the nav and the button give way first (below) */
 .site-header .brand, .header-actions > *, .site-header .btn { flex: none; white-space: nowrap; }
 .site-header:not(.is-stuck) .brand,
-.site-header:not(.is-stuck) .lang,
+.site-header:not(.is-stuck) .seg a,
 .site-header:not(.is-stuck) .site-nav a { color: var(--hero-fg); }
-.site-header:not(.is-stuck) .site-nav a:hover,
-.site-header:not(.is-stuck) .lang:hover { background: color-mix(in srgb, var(--hero-fg) 10%, transparent); }
+.site-header:not(.is-stuck) .site-nav a:hover { background: color-mix(in srgb, var(--hero-fg) 10%, transparent); }
+
+.site-header:not(.is-stuck) .seg { border-color: color-mix(in srgb, var(--hero-fg) 18%, transparent); }
+.site-header:not(.is-stuck) .seg a[aria-current] { background: var(--hero-fg); color: var(--hero); }
+.header-actions .btn { min-height: 34px; padding-block: 0; padding-inline: 16px; font-size: 14px; }
 
 /* Theme switch (ThemeSwitch.astro): three icon radios in one pill; only with JavaScript */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .theme-switch { display: none; margin: 0; padding: 2px; border: 1px solid var(--line); border-radius: 999px; gap: 2px; min-width: 0; }
 .js .theme-switch { display: inline-flex; }
 .theme-switch label {
-  position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+  position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
   color: var(--fg-muted); cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
 .theme-switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -225,7 +232,7 @@ p { text-wrap: pretty; }
 /* Measured with the English labels, the longest: the nav needs 1001px, the button 520px */
 @media (max-width: 1000px) { .site-nav { display: none; } .site-nav + .header-actions { margin-left: auto; } }
 @media (max-width: 519px) { .site-header .btn { display: none; } }
-@media (max-width: 360px) { .site-header { gap: 12px; } }
+@media (max-width: 360px) { .site-header { gap: 8px; } .site-header .brand span { display: none; } }
 
 /* ---------- Buttons ---------- */
 .btn {
