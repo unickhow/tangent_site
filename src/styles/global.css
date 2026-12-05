@@ -171,7 +171,7 @@ p { text-wrap: pretty; }
 .skip:focus { top: 12px; }
 
 /* ---------- Header ---------- */
-/* Grapplet's floating pill; the colours follow what is behind it (hero, then page) */
+/* Floating pill; the colours follow what is behind it (hero, then page) */
 .site-header {
   position: fixed; inset: 14px 0 auto; z-index: 50;
   width: min(1100px, 100% - 28px); height: 56px; margin-inline: auto;
@@ -198,7 +198,7 @@ p { text-wrap: pretty; }
 .site-nav a:hover { background: var(--line); color: var(--fg); }
 .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .site-nav + .header-actions { margin-left: 0; }
-/* Language: both side by side, the current one filled (LangSwitch.astro), as on Grapplet */
+/* Language: both side by side, the current one filled (LangSwitch.astro) */
 .seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; }
 .seg a { display: grid; place-items: center; min-width: 36px; height: 28px; padding: 0 9px; border-radius: 999px; font-size: 12.5px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; color: var(--fg-muted); }
 .seg a[aria-current] { background: var(--fg); color: var(--bg); }

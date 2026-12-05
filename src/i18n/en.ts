@@ -232,7 +232,7 @@ export const en = {
     // Nicraft's other apps. url is the app's site in this page's language; icon is the app's own
     // icon (from its project), 128px for a 40px slot.
     parent: { made: 'Tangent is made by', name: 'nicraft', url: 'https://nicraft.co/en/', icon: '/products/nicraft.svg' },
-    more: { label: 'More from nicraft', items: [{ name: 'Bangs', url: 'https://bangs.nicraft.co/', icon: '/products/bangs.png', blurb: 'Your MacBook notch, put to work.' }, { name: 'Grapplet', url: 'https://grapplet.nicraft.co/', icon: '/products/grapplet.png', blurb: 'Any website, as its own Mac app.' }] },
+    more: { label: 'More from nicraft', items: [{ name: 'Bangs', url: 'https://bangs.nicraft.co/', icon: '/products/bangs.png', blurb: 'Your MacBook notch, put to work.' }] },
     rights: 'All rights reserved.',
     trademark:
       'Tangent and the Tangent logo are trademarks of nicraft. Apple, Mac and macOS are trademarks of Apple Inc. Other product names are trademarks of their respective owners.',

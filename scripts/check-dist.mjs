@@ -41,7 +41,6 @@ for (const [locale, file] of Object.entries(pages)) {
   check(!/tally|waitlist/i.test(html), `${locale}: no waitlist or Tally left`);
   check(!/<script[^>]*src="https?:/.test(html), `${locale}: no third-party script tag in the page`);
   check(html.includes(`href="https://bangs.nicraft.co${locale === 'en' ? '/' : '/zh-tw/'}"`), `${locale}: footer links Bangs in the same language`);
-  check(html.includes(`href="https://grapplet.nicraft.co${locale === 'en' ? '/' : '/zh-tw/'}"`), `${locale}: footer links Grapplet in the same language`);
   // How it works plays four silent screen recordings: the posters ship with the site (public/videos), the clips
   // are named in src/lib/media.ts and live in R2; the clips are checked online below
   const clips = [...html.matchAll(/<video[^>]*\sposter="(\/videos\/[^"]+)"[^>]*\ssrc="(https:\/\/static\.nicraft\.co\/tangent\/videos\/[^"]+\.mp4)"/g)];

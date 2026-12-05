@@ -225,7 +225,7 @@ export const zhTW: Dict = {
     contact: '聯絡我們：',
     cookies: 'Cookie 設定',
     parent: { made: 'Tangent 出自', name: 'nicraft', url: 'https://nicraft.co/zh-tw/', icon: '/products/nicraft.svg' },
-    more: { label: 'nicraft 的其他產品', items: [{ name: 'Bangs', url: 'https://bangs.nicraft.co/zh-tw/', icon: '/products/bangs.png', blurb: '讓瀏海變成順手的控制台。' }, { name: 'Grapplet', url: 'https://grapplet.nicraft.co/zh-tw/', icon: '/products/grapplet.png', blurb: '把任何網站變成 Mac App。' }] },
+    more: { label: 'nicraft 的其他產品', items: [{ name: 'Bangs', url: 'https://bangs.nicraft.co/zh-tw/', icon: '/products/bangs.png', blurb: '讓瀏海變成順手的控制台。' }] },
     rights: '保留所有權利。',
     trademark:
       'Tangent 名稱及其標誌為 nicraft 的商標。Apple、Mac 與 macOS 為 Apple Inc. 的商標。其他產品名稱為其各自權利人的商標。',
