@@ -1,0 +1,39 @@
+---
+// The hero: the app icon's mandarin on its own colour field (lib/hero.js draws both on the canvas), the promise
+// beside it, and under it the message that pointing at a facet stands for. Without WebGL the words stand alone.
+import type { Dict } from '../i18n/en';
+interface Props { t: Dict }
+const { t } = Astro.props;
+---
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-call" data-call aria-hidden="true">
+    <span class="hero-call-dot"></span>
+    <svg width="72" height="56"><path d="M0 56L44 .6H72" stroke="currentColor" fill="none" stroke-width="1.2" /></svg>
+    <div class="hero-glass hero-call-box">
+      <div class="hero-call-face">FACE <span data-face-no>01</span> · ⌘L</div>
+      <div>normal <span data-face-n></span></div>
+      <div>offset <b>−<span data-face-off>1.5</span> mm</b></div>
+    </div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-copy">
+      <p class="kicker">nicraft / 02 — Tangent · macOS · Apple Silicon</p>
+      <h1 id="hero-title">{t.hero.title}</h1>
+      <p class="lede">{t.hero.lede}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#get">{t.get.download.button}</a>
+        <a class="btn btn-ghost" href="#how">{t.hero.secondary}</a>
+      </div>
+    </div>
+    <div class="hero-ask" aria-hidden="true">
+      <p class="kicker">{t.hero.hint}</p>
+      <div class="hero-glass hero-composer">
+        <span class="hero-chip"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1l5 9H1z" fill="currentColor" /></svg>Face <span data-face-no>01</span></span>
+        <span>{t.hero.say}</span>
+        <span class="hero-ver">v<span data-ver>7</span></span>
+        <span class="hero-send"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 12V2M3 6l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      </div>
+    </div>
+  </div>
+</section>

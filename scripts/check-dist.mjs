@@ -38,10 +38,15 @@ for (const [locale, file] of Object.entries(pages)) {
   check(dmg.endsWith(`/Tangent_${latest.version}_aarch64.dmg`) && dmg.startsWith(DOWNLOAD_HOST), `${locale}: installer is Tangent_${latest.version}_aarch64.dmg on ${DOWNLOAD_HOST} (the host the Privacy Policy names)`);
   check(html.includes(`href="${dmg}"`), `${locale}: download links to the installer of ${latest.version}`);
   check((html.match(/href="#get"/g) ?? []).length >= 2 && html.includes('id="get"'), `${locale}: calls to action point at the download`);
+  // The hero's fruit and the closing band are canvases drawn by lib/hero.js; the words stand without them.
+  // The header starts open over the hero and the page keeps its eight numbered sections.
+  check(/<section[^>]*data-hero/.test(html) && /<canvas[^>]*data-band/.test(html), `${locale}: hero and closing band canvases`);
+  check(/<header class="site-header at-hero"/.test(html), `${locale}: header opens over the hero`);
+  check(['intro', 'how', 'features', 'export', 'point', 'reference', 'sources', 'get'].every((id, i) => html.includes(`id="${id}"`) && html.includes(`0${i + 1} — `)), `${locale}: eight numbered sections`);
   check(!/tally|waitlist/i.test(html), `${locale}: no waitlist or Tally left`);
   check(!/<script[^>]*src="https?:/.test(html), `${locale}: no third-party script tag in the page`);
   check(html.includes(`href="https://bangs.nicraft.co${locale === 'en' ? '/' : '/zh-tw/'}"`), `${locale}: footer links Bangs in the same language`);
-  // How it works plays four silent screen recordings: the posters ship with the site (public/videos), the clips
+  // How it works shows four silent screen recordings, one beside each step: the posters ship with the site (public/videos), the clips
   // are named in src/lib/media.ts and live in R2; the clips are checked online below
   const clips = [...html.matchAll(/<video[^>]*\sposter="(\/videos\/[^"]+)"[^>]*\ssrc="(https:\/\/static\.nicraft\.co\/tangent\/videos\/[^"]+\.mp4)"/g)];
   check(clips.length === 4, `${locale}: four screen recordings in How it works`);

@@ -26,11 +26,12 @@ export const zhTW: Dict = {
   lang_switch: { label: 'EN', aria: 'Switch to English', target: 'en' },
   cta: '下載',
   hero: {
-    eyebrow: 'macOS 應用程式',
+    title: '指給它看，說出要改什麼。',
     lede: '點選任何面、邊或孔，說出要改什麼。Agent 清楚知道你指的是哪裡；每次修改都是能量測、能比較、能還原的 CAD 版本。',
     secondary: '了解運作方式',
-    needs: '自備 AI：搭配 Mac 上的 Claude Code、Codex、Ollama 或 LM Studio 使用。',
-    scroll: '捲動到下一段',
+    // Under the fruit: what the pointer can do there, and the message it stands for
+    hint: '拖曳旋轉 · 點一個面，把它削平',
+    say: '削掉 1.5 mm',
   },
   intro: {
     kicker: '為什麼是 Tangent',
@@ -58,7 +59,6 @@ export const zhTW: Dict = {
   how: {
     kicker: '運作方式',
     title: '從一句話開始，接著用指的',
-    tablist: '步驟',
     player: { play: '播放影片', pause: '暫停影片' },
     steps: [
       {
@@ -101,32 +101,26 @@ export const zhTW: Dict = {
     title: '要做的是零件，不只是一張圖',
     items: [
       {
-        icon: 'select',
         title: '直接指給 Agent 看',
         body: '點選面、邊或實體，按 ⌘L 加入對話。它會成為句子的一部分，Agent 清楚知道你指的是哪裡。',
       },
       {
-        icon: 'versions',
         title: '每個結果都是一個版本',
         body: '任一版本都能還原、開分支，或與上一版比較。',
       },
       {
-        icon: 'options',
         title: '用選項回答問題',
         body: '遇到關鍵選擇，Agent 會提供選項，點一下就能回答。',
       },
       {
-        icon: 'pin',
         title: '標註會一直留著',
         body: '在模型上加標註，提到哪一個，Agent 就處理哪一個。',
       },
       {
-        icon: 'measure',
         title: '量測與檢視',
         body: '任何模型都能量測、剖面、透視與聚焦。',
       },
       {
-        icon: 'book',
         title: '內建 CAD 知識',
         body: '每個 Agent 來源都拿到同一份內建建模知識。',
       },

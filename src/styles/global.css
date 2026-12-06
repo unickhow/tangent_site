@@ -1,13 +1,13 @@
-/* Tangent site. Neutral page, apricot/brown brand moments taken from the app icon tiles,
+/* Tangent site. Neutral page, the icon's orange for the brand and every call to action, apricot/brown bands from the app icon tiles,
    blue-violet only for "you selected this", orange only for the Agent and the brand. */
 
 :root {
   --bg: #f4f4f6;
   --surface: #ffffff;
   --surface-2: #fafafb;
-  --fg: #16171c;
-  --fg-muted: #555863;
-  --line: rgba(15, 16, 20, 0.09);
+  --fg: #111218;
+  --fg-muted: #565a6b;
+  --line: rgba(17, 18, 24, 0.13);
   --line-strong: rgba(15, 16, 20, 0.16);
   --dot: rgba(15, 16, 20, 0.12);
 
@@ -17,15 +17,16 @@
   --hero-muted: #6b3a17;
   --hero-dot: rgba(42, 20, 8, 0.16);
 
-  --brand: #e8590c;
+  --brand: #c2470a;
+  --brand-fg: #ffffff;
   --brand-text: #a63a0d;
   --accent: #4f5fe8;
   --accent-text: #3f4fd4;
   --accent-soft: rgba(79, 95, 232, 0.12);
 
-  --btn: #2a1408;
-  --btn-fg: #fff1e3;
-  --btn-hover: #4a2410;
+  --btn: var(--brand);
+  --btn-fg: var(--brand-fg);
+  --btn-hover: #a83c08;
   --focus: #4f5fe8;
   --danger: #c62828;
 
@@ -55,12 +56,12 @@
 :root[data-theme='light'] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0b0c0f;
-    --surface: #15161b;
+    --bg: #0a0a0c;
+    --surface: #131316;
     --surface-2: #1b1c22;
-    --fg: #ececef;
-    --fg-muted: #a3a6b0;
-    --line: rgba(255, 255, 255, 0.09);
+    --fg: #f4f4f5;
+    --fg-muted: #a1a1aa;
+    --line: rgba(255, 255, 255, 0.12);
     --line-strong: rgba(255, 255, 255, 0.16);
     --dot: rgba(255, 255, 255, 0.09);
 
@@ -70,15 +71,14 @@
     --hero-muted: #f0b98a;
     --hero-dot: rgba(255, 174, 94, 0.16);
 
-    --brand: #f26b1d;
+    --brand: #ff8a3d;
+    --brand-fg: #2a1408;
     --brand-text: #ff9a5a;
     --accent: #7c8cff;
     --accent-text: #b9c2ff;
     --accent-soft: rgba(124, 140, 255, 0.16);
 
-    --btn: #ffae5e;
-    --btn-fg: #2a1408;
-    --btn-hover: #ffc286;
+    --btn-hover: #ffa468;
     --focus: #9aa6ff;
     --danger: #ff8a80;
 
@@ -95,12 +95,12 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0c0f;
-  --surface: #15161b;
+  --bg: #0a0a0c;
+  --surface: #131316;
   --surface-2: #1b1c22;
-  --fg: #ececef;
-  --fg-muted: #a3a6b0;
-  --line: rgba(255, 255, 255, 0.09);
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.16);
   --dot: rgba(255, 255, 255, 0.09);
 
@@ -110,15 +110,14 @@
   --hero-muted: #f0b98a;
   --hero-dot: rgba(255, 174, 94, 0.16);
 
-  --brand: #f26b1d;
+  --brand: #ff8a3d;
+  --brand-fg: #2a1408;
   --brand-text: #ff9a5a;
   --accent: #7c8cff;
   --accent-text: #b9c2ff;
   --accent-soft: rgba(124, 140, 255, 0.16);
 
-  --btn: #ffae5e;
-  --btn-fg: #2a1408;
-  --btn-hover: #ffc286;
+  --btn-hover: #ffa468;
   --focus: #9aa6ff;
   --danger: #ff8a80;
 
@@ -144,16 +143,6 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-}
-/* The engineering-paper dot grid runs under the whole page, like buzz.xyz. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
-  background-size: 28px 28px;
-  pointer-events: none;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -229,6 +218,15 @@ p { text-wrap: pretty; }
 .site-header:not(.is-stuck) .theme-switch label { color: color-mix(in srgb, var(--hero-fg) 70%, transparent); }
 .site-header:not(.is-stuck) .theme-switch label:has(input:checked) { background: color-mix(in srgb, var(--hero-fg) 12%, transparent); color: var(--hero-fg); box-shadow: none; }
 
+/* On the home page it lies open over the hero: brand left, controls right, no pill (Home.astro, lib/hero.js) */
+.site-header.at-hero {
+  position: absolute; inset: 0 0 auto; width: auto; height: auto; margin: 0; padding: 14px clamp(20px, 5vw, 64px);
+  border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none;
+}
+.site-header.at-hero > * { pointer-events: auto; }
+.site-header.at-hero .site-nav { display: none; }
+.site-header.at-hero .header-actions { margin-left: auto; }
+
 /* Measured with the English labels, the longest: the nav needs 1001px, the button 520px */
 @media (max-width: 1000px) { .site-nav { display: none; } .site-nav + .header-actions { margin-left: auto; } }
 @media (max-width: 519px) { .site-header .btn { display: none; } }
@@ -242,75 +240,58 @@ p { text-wrap: pretty; }
   transition: background-color 150ms var(--ease), transform 150ms var(--ease), box-shadow 150ms var(--ease);
 }
 .btn:active { transform: translateY(1px) scale(0.99); }
-.btn-primary { background: var(--btn); color: var(--btn-fg); box-shadow: 0 8px 24px -12px rgba(42, 20, 8, 0.6); }
+.btn-primary { background: var(--btn); color: var(--btn-fg); }
 .btn-primary:hover { background: var(--btn-hover); }
-.btn-ghost { background: transparent; color: var(--hero-fg); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hero-fg) 30%, transparent); }
-.btn-ghost:hover { background: color-mix(in srgb, var(--hero-fg) 8%, transparent); }
+.btn-ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .btn-lg { min-height: 52px; padding: 0 26px; font-size: 1rem; }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 0.88rem; }
 
-/* ---------- Hero ---------- */
-.hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100svh; display: grid; align-items: center;
-  padding: 120px var(--gutter) 96px;
-  color: var(--hero-fg);
-  background:
-    radial-gradient(var(--hero-dot) 1px, transparent 1.4px) 0 0 / 28px 28px,
-    radial-gradient(120% 80% at 20% 30%, var(--hero-2), transparent 70%),
-    linear-gradient(var(--hero) 0 70%, var(--bg));
+/* ---------- Hero (Hero.astro, lib/hero.js) ---------- */
+.hero { position: relative; height: clamp(680px, 100svh, 960px); overflow: hidden; touch-action: pan-y; background: var(--bg); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-body {
+  position: absolute; inset: 40px clamp(20px, 5vw, 64px) 0; pointer-events: none;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
 }
-.hero-inner {
-  width: 100%; max-width: 1280px; margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 64px);
-  align-items: start;
+.hero-copy { max-width: 620px; }
+.hero h1 { margin-bottom: 20px; font-size: clamp(46px, 6.4vw, 96px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.06; }
+.hero .kicker { margin-bottom: 20px; color: var(--fg); }
+.lede { margin-bottom: 28px; max-width: 520px; font-size: 19px; opacity: 0.8; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; pointer-events: auto; }
+/* What pointing stands for: the facet as a chip in a message, and the version it would make */
+.hero-ask { align-self: end; margin-bottom: 56px; display: flex; flex-direction: column; align-items: end; gap: 12px; }
+.hero-ask .kicker { margin: 0; }
+.hero-glass {
+  background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
 }
-/* The mark and "Tangent" share one row: the word is about 3.56 em wide in Geist at this weight,
-   the mark 0.95 em, so ~4.65 em fills the content width. */
-.hero-mark {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: 0.06em;
-  font-size: min(calc((100vw - 2 * var(--gutter)) / 4.75), 17rem);
-}
-.hero-launch { width: 0.95em; height: 0.95em; flex: none; overflow: visible; }
-.wordmark {
-  font-size: 1em; font-weight: 720; letter-spacing: -0.06em; line-height: 0.82;
-  animation: word-in 500ms ease-out 1900ms both; /* LAUNCH.word: the name follows the finished mark */
-}
-@keyframes word-in { from { opacity: 0; transform: translateY(0.04em); } to { opacity: 1; transform: none; } }
-.eyebrow, .kicker, .mono-label {
+.hero-composer { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 18px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55); font-size: 15px; }
+.hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--brand); font: 500 12px var(--mono); }
+.hero-ver { margin-left: 18px; padding: 5px 9px; border-radius: 9px; border: 1px solid var(--line); font: 500 12px var(--mono); color: var(--fg-muted); }
+.hero-send { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--brand); color: var(--brand-fg); }
+/* The callout follows the facet under the pointer (lib/hero.js moves it) */
+.hero-call { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity 250ms; color: var(--brand); }
+.hero-call-dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand) 28%, transparent); }
+.hero-call svg { position: absolute; left: 0; top: -56px; max-width: none; }
+.hero-call-box { position: absolute; left: 72px; top: -86px; padding: 12px 16px; border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); font: 500 11px/1.75 var(--mono); white-space: nowrap; color: var(--fg-muted); }
+.hero-call-face { color: var(--brand); letter-spacing: 0.08em; }
+.hero-call-box b { font-weight: 500; color: var(--fg); }
+.kicker, .mono-label {
   font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
 }
-.eyebrow { margin-top: 28px; color: var(--hero-muted); }
-.hero-copy { margin-top: 24px; }
-.lede { font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.35; letter-spacing: -0.012em; max-width: 30ch; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-needs { margin-top: 16px; color: var(--hero-muted); font-size: 0.92rem; max-width: 34em; }
-
-.scroll-cue {
-  position: absolute; left: 50%; bottom: 24px; translate: -50% 0;
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--hero-fg);
+@media (max-width: 900px) { .hero-ask { display: none; } }
+/* Arrival: the words come up slowly, one after another, while the haze pours in and the fruit is modelled (lib/hero.js) */
+@keyframes hero-in { from { opacity: 0; transform: translateY(20px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *, .hero-ask { animation: hero-in 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.7s + var(--i, 0) * 0.22s); }
+  .hero-copy > :nth-child(2) { --i: 1; } .hero-copy > :nth-child(3) { --i: 2; } .hero-copy > :nth-child(4) { --i: 3; } .hero-ask { --i: 20; }
 }
-
-@media (max-width: 820px) {
-  .hero { padding-bottom: 104px; }
-  .hero-inner { grid-template-columns: 1fr; }
-  .eyebrow { margin-top: 20px; }
-  .lede { max-width: 34ch; }
-}
+/* Narrow: the fruit sits in the top half (lib/hero.js), the words under it */
+@media (max-width: 900px) { .hero-body { flex-direction: column; flex-wrap: nowrap; align-items: start; justify-content: end; padding-bottom: 48px; } }
 
 /* ---------- Launch (tangent LaunchScreen, timings in LaunchMark.astro) ---------- */
 .launch-mark path { transform-box: view-box; }
-.hero-launch path.facet {
-  transform-origin: var(--o);
-  animation: facet-in 950ms cubic-bezier(0.22, 0.9, 0.3, 1) var(--d) both, sweep 380ms ease-in-out var(--s);
-}
-.hero-launch path.stem { transform-origin: 71px 50px; animation: stem-in 280ms ease-out var(--d) both, sweep 380ms ease-in-out var(--s); }
-.hero-launch path.leaf { transform-origin: 71.4px 47.9px; animation: leaf-in 440ms cubic-bezier(0.3, 0.9, 0.4, 1) var(--d) both, sweep 380ms ease-in-out var(--s); }
-@keyframes facet-in {
-  from { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(0.55); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes stem-in { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 @keyframes leaf-in {
   from { opacity: 0; transform: rotate(var(--r)) scale(0.15); }
   70% { opacity: 1; transform: rotate(0deg) scale(1.07); }
@@ -320,12 +301,12 @@ p { text-wrap: pretty; }
 /* The closing mark only gets the light, once, when it scrolls in */
 .js .is-in .final-launch path { animation: sweep 380ms ease-in-out calc(var(--s) - 1100ms); }
 
-/* ---------- Sections ---------- */
-.section { padding: clamp(88px, 13vw, 168px) var(--gutter) 0; }
-.narrow { max-width: 760px; margin: 0 auto; }
-.wide { max-width: 1160px; margin-inline: auto; }
+/* ---------- Sections (Home.astro): one column; a ruled head carries the number and kicker beside the title ---------- */
+.sect { max-width: 1240px; margin: 0 auto; padding: 104px clamp(20px, 5vw, 64px) 0; }
+.sect-first { padding-top: 140px; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px; border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 48px; }
 .center { text-align: center; }
-.kicker { color: var(--fg-muted); margin-bottom: 18px; }
+.kicker { color: var(--fg-muted); }
 h2 {
   font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.04; letter-spacing: -0.032em; font-weight: 500;
 }
@@ -333,8 +314,23 @@ h2 {
 .center .body-lg { margin-inline: auto; }
 h3 { font-size: 1.08rem; letter-spacing: -0.012em; line-height: 1.3; }
 
-.statement { text-align: center; }
-.statement .narrow { margin-bottom: clamp(48px, 7vw, 88px); }
+/* The opening statement, set large and centred */
+.stmt { margin: 28px auto; max-width: 1040px; text-align: center; font-size: clamp(34px, 5vw, 72px); letter-spacing: -0.035em; line-height: 1.1; }
+.stmt-body { margin: 0 auto; max-width: 640px; text-align: center; font-size: 19px; color: var(--fg-muted); }
+.sect-fig { margin-top: clamp(48px, 7vw, 88px); }
+/* Rows that alternate sides: the words, and a stage showing them */
+.srow { display: flex; gap: clamp(24px, 5vw, 80px); align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+.srow:nth-child(odd) { flex-direction: row-reverse; }
+.srow > .tx { flex: 1 1 0; min-width: 0; }
+.srow > .stage { flex: 1.15 1 0; min-width: 0; }
+.srow h3 { margin-bottom: 14px; font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+.srow p.d { color: var(--fg-muted); font-size: 17px; max-width: 460px; }
+.big { font: 500 clamp(48px, 6vw, 88px)/1 var(--mono); color: var(--brand); margin-bottom: 20px; }
+@media (max-width: 760px) {
+  .head { grid-template-columns: 1fr; }
+  .srow, .srow:nth-child(odd) { flex-direction: column; align-items: stretch; }
+  .srow > .stage { flex: none; }
+}
 
 .card {
   background: var(--surface); border-radius: var(--radius); padding: 28px;
@@ -342,7 +338,7 @@ h3 { font-size: 1.08rem; letter-spacing: -0.012em; line-height: 1.3; }
 }
 .card p { margin-top: 10px; color: var(--fg-muted); font-size: 0.96rem; }
 
-/* Cursor light ([data-glow] grids: How it works, Features). The script (Base.astro) sets --mx/--my on
+/* Cursor light ([data-glow] grids: Export). The script (Base.astro) sets --mx/--my on
    every card from the one pointer, so the light spills across the gaps from card to card: a soft
    fill under the text and a brighter ring on the border. Only for a real pointer; reduced motion
    and touch keep the plain cards. */
@@ -365,25 +361,10 @@ h3 { font-size: 1.08rem; letter-spacing: -0.012em; line-height: 1.3; }
   [data-glow].is-glowing .card::before, [data-glow].is-glowing .card::after { opacity: 1; }
 }
 
-.steps, .grid-3 {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px;
-}
-.step { padding-top: 24px; }
-/* How it works: the four steps as tabs beside one video stage (Home.astro). Without JS (no .is-ready) every
-   video shows in a list with its own controls. */
-.how-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px; margin-top: 56px; align-items: start; }
-.how-tabs { display: grid; gap: 12px; }
-.how-stage-wrap { position: sticky; top: 96px; }
-.how-tab { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 20px 24px; }
-.how-tab .step-n { font-size: 1.05rem; margin-bottom: 12px; color: var(--fg-muted); }
-.how-tab[aria-selected='true'] { border-color: var(--fg); }
-.how-tab[aria-selected='true'] .step-n { color: var(--brand-text); }
-.how-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.how-stage { position: relative; border-radius: var(--radius); overflow: hidden; background: #0b0b0d; border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 12px; }
-.how-stage.is-ready { aspect-ratio: 1048 / 720; display: block; }
-.how-vid { display: block; width: 100%; height: auto; background: #0b0b0d; }
-.how-stage.is-ready .how-vid { height: 100%; object-fit: contain; }
-.how-vid[hidden] { display: none; }
+/* How it works: each step beside its silent screen recording (Home.astro). Without JS (no .is-ready) the clip
+   keeps its own controls. */
+.how-stage { position: relative; aspect-ratio: 1048 / 720; border-radius: 28px; overflow: hidden; background: #0b0b0d; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.how-vid { display: block; width: 100%; height: 100%; object-fit: contain; background: #0b0b0d; }
 .how-toggle { display: none; }
 .how-stage.is-ready .how-toggle {
   display: grid; place-items: center; position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%;
@@ -391,34 +372,21 @@ h3 { font-size: 1.08rem; letter-spacing: -0.012em; line-height: 1.3; }
 }
 .how-toggle[data-state='playing'] .i-play, .how-toggle[data-state='paused'] .i-pause { display: none; }
 .how-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.how-caption { display: none; margin-top: 12px; color: var(--fg-muted); font-size: 0.95rem; }
-@media (max-width: 900px) {
-  .how-grid { grid-template-columns: 1fr; }
-  .how-stage-wrap { position: static; order: -1; }
-  .how-tabs { grid-template-columns: 1fr 1fr; }
-  .how-tab { padding: 14px 16px; }
-  .how-tab .step-n { margin-bottom: 6px; }
-  .how-tab p { display: none; }
-  .how-caption { display: block; }
-}
-@media (max-width: 420px) { .how-tab h3 { font-size: 1rem; } }
-html:not(.js) .how-tab p { display: block; }
-html:not(.js) .how-caption { display: none; }
 
-.step-n {
-  display: block; font-family: var(--mono); font-size: 2.6rem; letter-spacing: -0.04em; line-height: 1;
-  color: var(--fg); margin-bottom: 40px;
-}
+/* Features: a ruled list in two columns, lettered */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 48px; }
+.rules li { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-top: 1px solid var(--line); padding: 22px 0 30px; }
+.rules .kicker { color: var(--brand); padding-top: 5px; }
+.rules h3 { margin-bottom: 6px; font-size: 19px; font-weight: 600; }
+.rules p { color: var(--fg-muted); font-size: 15px; }
 .feature-icon {
   display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
   background: var(--bg); color: var(--fg); margin-bottom: 28px; flex: none;
 }
-@media (max-width: 900px) { .steps, .grid-3 { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 620px) { .steps, .grid-3 { grid-template-columns: 1fr; } .step-n { margin-bottom: 24px; } }
 
 /* Selection (PointDemo.astro): the headline interaction, pointing instead of describing */
 .point-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.point-copy .body-lg { margin-inline: 0; }
+.point-copy .body-lg { margin: 0; }
 .point-compare { margin-top: 28px; display: grid; gap: 12px; }
 .point-compare > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .point-compare dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
@@ -462,7 +430,7 @@ html:not(.js) .how-caption { display: none; }
 
 /* Sources */
 .sources {
-  margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
 }
 .source-group {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
@@ -519,32 +487,26 @@ html:not(.js) .how-caption { display: none; }
 @media (max-width: 720px) { .usage-stats { grid-template-columns: 1fr; } .strip-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } .strip-head { flex-direction: column; gap: 0; } .strip { height: 14px; } }
 
 /* Export */
-.exports {
-  margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
-  border-top: 1px solid var(--line-strong);
-}
-.export { padding: 26px 24px 28px 0; border-bottom: 1px solid var(--line); }
-.export dt { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; font-weight: 500; }
-.export dd { margin-top: 6px; color: var(--fg-muted); font-size: 0.95rem; }
-.export-bambu {
-  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: baseline;
-}
-@media (max-width: 900px) { .exports { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 620px) { .exports { grid-template-columns: 1fr; } .export-bambu { grid-template-columns: 1fr; gap: 0; } }
+.exports { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.exports .card { padding: 20px; border-radius: 14px; }
+.exports dt { font: 500 15px var(--mono); }
+.exports dd { margin-top: 8px; color: var(--fg-muted); font-size: 14px; }
 
-/* Get Tangent (GetTangent.astro): the download */
-.download {
-  margin-top: 48px; padding: 28px 32px; border-radius: var(--radius);
-  border: 1px dashed var(--line-strong); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center;
-  scroll-margin-top: 96px;
+/* Get Tangent (Home.astro): the closing band in the accent, the hero's blueprint floor running under it (lib/hero.js) */
+.band {
+  position: relative; overflow: hidden; background: var(--brand); color: var(--brand-fg); border-radius: 28px; padding: clamp(28px, 5vw, 72px);
+  display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: end; scroll-margin-top: 96px;
 }
-.download p { margin-top: 6px; color: var(--fg-muted); font-size: 0.96rem; }
-.download-action { display: grid; justify-items: center; }
-.download-action .download-version { margin-top: 10px; font-size: 0.88rem; }
-@media (max-width: 720px) {
-  .download { grid-template-columns: 1fr; }
-  .download-action { justify-items: start; }
-}
+.band canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.band-copy { position: relative; flex: 1 1 380px; }
+.band .kicker { color: inherit; margin-bottom: 18px; }
+.band h2 { margin-bottom: 16px; }
+.band-copy > p { max-width: 480px; font-size: 17px; }
+.band .btn { margin-top: 28px; background: var(--brand-fg); color: var(--brand); }
+.band .band-version { margin-top: 10px; font-size: 0.88rem; opacity: 0.8; }
+.band-price { position: relative; flex: 0 1 380px; }
+.band-amount { margin-bottom: 16px; font-size: clamp(56px, 7vw, 96px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.band-price li { border-top: 1px solid currentColor; padding: 10px 0; font-size: 15px; }
 
 /* Final call to action */
 .final {
@@ -673,9 +635,6 @@ html:not(.js) .how-caption { display: none; }
 }
 
 /* Reference images */
-.ref-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
-.ref-copy .body-lg { margin-inline: 0; }
-@media (max-width: 900px) { .ref-split { grid-template-columns: 1fr; } .ref-copy { text-align: center; } .ref-copy .body-lg { margin-inline: auto; } }
 .mock-ref .mock-body { min-height: 400px; }
 .mock-ref .mock-view { padding-bottom: 64px; }
 /* The model's stage: a fixed 4:3 box (lib/refView.ts) holding the drawing and, on desktop, the
@@ -731,8 +690,10 @@ html:not(.js) .how-caption { display: none; }
    launch's leaves; then one light passes across (--s). Without JS or with reduced motion: finished. */
 .js .is-in .mock-ref .mock-model .face {
   stroke-dasharray: 1;
-  animation: edges 320ms cubic-bezier(0.33, 1, 0.68, 1) var(--d) both, faces 280ms linear calc(var(--d) + 220ms) both, sweep 380ms ease-in-out var(--s);
+  animation: ref-edges 320ms cubic-bezier(0.33, 1, 0.68, 1) var(--d) both, faces 280ms linear calc(var(--d) + 220ms) both, sweep 380ms ease-in-out var(--s);
 }
+/* With non-scaling strokes the dash is measured on screen, so a "hidden" edge is a row of dots: keep it transparent until its turn */
+@keyframes ref-edges { from { stroke-dashoffset: 1; stroke-opacity: 0; } to { stroke-dashoffset: 0; stroke-opacity: 1; } }
 .js .is-in .mock-ref .mock-model .face.leaf {
   stroke-dasharray: none;
   transform-box: view-box;
@@ -780,7 +741,7 @@ html:not(.js) .how-caption { display: none; }
 :lang(zh-Hant-TW) h2 { line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; } /* wrap at punctuation, never mid-phrase unless it would overflow */
 :lang(zh-Hant-TW) .lede { line-height: 1.55; }
 :lang(zh-Hant-TW) .body-lg, :lang(zh-Hant-TW) .card p { line-height: 1.75; }
-:lang(zh-Hant-TW) .kicker, :lang(zh-Hant-TW) .eyebrow, :lang(zh-Hant-TW) .mono-label { letter-spacing: 0.08em; }
+:lang(zh-Hant-TW) .kicker, :lang(zh-Hant-TW) .mono-label { letter-spacing: 0.08em; }
 
 /* ---------- Theme switch transition (ThemeSwitch.astro) ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: var(--ease); }

@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Mark from './Mark.astro';
 import LaunchMark from './LaunchMark.astro';
+import Hero from './Hero.astro';
 import MockApp from './MockApp.astro';
 import RefMock from './RefMock.astro';
 import Icon from './Icon.astro';
-import GetTangent from './GetTangent.astro';
 import Footer from './Footer.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -17,22 +17,24 @@ import { MEDIA_BASE } from '../lib/media';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = dicts[locale];
+const d = t.get.download;
 
-// Story order: the promise (pointing at what to change), the problem and a turn of the app,
-// pointing instead of describing (what sets Tangent apart), how it works, what you can do,
-// what comes out, what you need to run it, what it costs and where to download it,
-// then the call to action.
+// Story order: the promise (pointing at what to change), the problem and a turn of the app, how it works,
+// what you can do, what comes out, pointing instead of describing, starting from a picture, what you need
+// to run it, what it costs and where to download it, then the call to action.
 const nav = [
   ['#how', t.nav.how],
   ['#features', t.nav.features],
   ['#sources', t.nav.sources],
   ['#get', t.nav.get],
 ];
+const no = (i: number) => String(i).padStart(2, '0');
 ---
 <Base locale={locale}>
   <a class="skip" href="#main">{t.skip}</a>
 
-  <header class="site-header">
+  {/* Open over the hero (.at-hero); lib/hero.js makes it the floating pill once the hero has scrolled away */}
+  <header class="site-header at-hero">
     <a class="brand" href={t.path} aria-label={t.nav.home}><Mark size={30} /><span>Tangent</span></a>
     <nav aria-label={t.nav.label} class="site-nav">
       {nav.map(([href, label]) => <a href={href}>{label}</a>)}
@@ -45,42 +47,60 @@ const nav = [
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-mark">
-          <LaunchMark class="hero-launch" />
-          <h1 id="hero-title" class="wordmark">Tangent</h1>
-        </div>
-        <p class="eyebrow">{t.hero.eyebrow} · v{release.version}</p>
-        <div class="hero-copy">
-          <p class="lede">{t.hero.lede}</p>
-          <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="#get">{t.cta}</a>
-            <a class="btn btn-ghost btn-lg" href="#how">{t.hero.secondary}</a>
-          </div>
-          <p class="hero-needs">{t.hero.needs}</p>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#intro" aria-label={t.hero.scroll}><Icon name="arrow" /></a>
-    </section>
+    <Hero t={t} />
 
-    <section id="intro" class="section statement" aria-labelledby="intro-title">
-      <div class="narrow" data-reveal>
-        <p class="kicker">{t.intro.kicker}</p>
-        <h2 id="intro-title">{t.intro.title}</h2>
-        <p class="body-lg">{t.intro.body}</p>
-      </div>
-      <div class="wide" data-reveal>
+    <section id="intro" class="sect sect-first" aria-labelledby="intro-title">
+      <p class="kicker center" data-reveal>01 — {t.intro.kicker}</p>
+      <h2 id="intro-title" class="stmt" data-reveal>{t.intro.title}</h2>
+      <p class="stmt-body" data-reveal>{t.intro.body}</p>
+      <div class="sect-fig" data-reveal>
         <MockApp t={t.mock} />
         <p class="mock-caption">{t.mock.caption}</p>
       </div>
     </section>
 
-    <section id="point" class="section" aria-labelledby="point-title">
-      <div class="point-split wide">
+    <section id="how" class="sect" aria-labelledby="how-title">
+      <div class="head" data-reveal><p class="kicker">02 — {t.how.kicker}</p><h2 id="how-title">{t.how.title}</h2></div>
+      {t.how.steps.map((s, i) => (
+        <div class="srow" data-reveal>
+          <div class="tx"><p class="big" aria-hidden="true">{no(i + 1)}</p><h3>{s.title}</h3><p class="d">{s.body}</p></div>
+          <div class="stage how-stage">
+            <video class="how-vid" muted loop playsinline controls preload="none" width={s.video.w} height={s.video.h}
+              poster={`/videos/${s.video.name}.jpg`} src={`${MEDIA_BASE}${s.video.file}`} aria-label={s.video.label}></video>
+            <button type="button" class="how-toggle" data-state="paused" data-play={t.how.player.play} data-pause={t.how.player.pause} aria-label={t.how.player.play}>
+              <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section id="features" class="sect" aria-labelledby="features-title">
+      <div class="head" data-reveal><p class="kicker">03 — {t.features.kicker}</p><h2 id="features-title">{t.features.title}</h2></div>
+      <ul class="rules">
+        {t.features.items.map((f, i) => (
+          <li data-reveal style={`--i:${i % 2}`}>
+            <p class="kicker" aria-hidden="true">{String.fromCharCode(65 + i)}</p>
+            <div><h3>{f.title}</h3><p>{f.body}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="export" class="sect" aria-labelledby="export-title">
+      <div class="head" data-reveal><p class="kicker">04 — {t.export.kicker}</p><h2 id="export-title">{t.export.title}</h2></div>
+      <dl class="exports" data-glow>
+        {t.export.items.map((x, i) => (
+          <div class="card" data-reveal style={`--i:${i}`}><dt>{x.name}</dt><dd>{x.body}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="point" class="sect" aria-labelledby="point-title">
+      <div class="head" data-reveal><p class="kicker">05 — {t.point.kicker}</p><h2 id="point-title">{t.point.title}</h2></div>
+      <div class="point-split">
         <div class="point-copy" data-reveal>
-          <p class="kicker">{t.point.kicker}</p>
-          <h2 id="point-title">{t.point.title}</h2>
           <p class="body-lg">{t.point.body}</p>
           <dl class="point-compare">
             <div><dt>{t.point.without}</dt><dd class="point-without">{t.point.withoutText}</dd></div>
@@ -91,86 +111,14 @@ const nav = [
       </div>
     </section>
 
-    <section id="how" class="section" aria-labelledby="how-title">
-      <div class="narrow center" data-reveal>
-        <p class="kicker">{t.how.kicker}</p>
-        <h2 id="how-title">{t.how.title}</h2>
-      </div>
-      <div class="how-grid wide" data-how data-reveal>
-        <div class="how-tabs" role="tablist" aria-label={t.how.tablist} data-glow>
-          {t.how.steps.map((s, i) => (
-            <button type="button" class="card how-tab" role="tab" id={`how-tab-${i}`} aria-controls="how-stage" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-              <span class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </button>
-          ))}
-        </div>
-        <div class="how-stage-wrap">
-          <div class="how-stage" id="how-stage" role="tabpanel" aria-labelledby="how-tab-0">
-            {t.how.steps.map((s) => (
-              <video class="how-vid" muted loop playsinline controls preload="none" width={s.video.w} height={s.video.h}
-                poster={`/videos/${s.video.name}.jpg`} src={`${MEDIA_BASE}${s.video.file}`} aria-label={s.video.label}></video>
-            ))}
-            <button type="button" class="how-toggle" data-state="paused" data-play={t.how.player.play} data-pause={t.how.player.pause} aria-label={t.how.player.play}>
-              <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-              <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
-            </button>
-          </div>
-          <p class="how-caption" aria-live="polite">{t.how.steps[0].body}</p>
-        </div>
-      </div>
+    <section id="reference" class="sect" aria-labelledby="reference-title">
+      <div class="head" data-reveal><p class="kicker">06 — {t.reference.kicker}</p><div><h2 id="reference-title">{t.reference.title}</h2><p class="body-lg">{t.reference.body}</p></div></div>
+      <div data-reveal><RefMock t={t.reference} mock={t.mock} /></div>
     </section>
 
-    <section id="features" class="section" aria-labelledby="features-title">
-      <div class="narrow center" data-reveal>
-        <p class="kicker">{t.features.kicker}</p>
-        <h2 id="features-title">{t.features.title}</h2>
-      </div>
-      <ul class="grid-3 wide" data-glow>
-        {t.features.items.map((f, i) => (
-          <li class="card feature" data-reveal style={`--i:${i % 3}`}>
-            <span class="feature-icon"><Icon name={f.icon} /></span>
-            <h3>{f.title}</h3>
-            <p>{f.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="reference" class="section" aria-labelledby="reference-title">
-      <div class="ref-split wide">
-        <div class="ref-copy" data-reveal>
-          <p class="kicker">{t.reference.kicker}</p>
-          <h2 id="reference-title">{t.reference.title}</h2>
-          <p class="body-lg">{t.reference.body}</p>
-        </div>
-        <div data-reveal><RefMock t={t.reference} mock={t.mock} /></div>
-      </div>
-    </section>
-
-    <section id="export" class="section" aria-labelledby="export-title">
-      <div class="narrow center" data-reveal>
-        <p class="kicker">{t.export.kicker}</p>
-        <h2 id="export-title">{t.export.title}</h2>
-      </div>
-      <dl class="exports wide" data-reveal>
-        {t.export.items.map((x, i) => (
-          <div class={i === t.export.items.length - 1 ? 'export export-bambu' : 'export'}>
-            <dt>{x.name}</dt>
-            <dd>{x.body}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section id="sources" class="section" aria-labelledby="sources-title">
-      <div class="narrow center" data-reveal>
-        <p class="kicker">{t.sources.kicker}</p>
-        <h2 id="sources-title">{t.sources.title}</h2>
-        <p class="body-lg">{t.sources.body}</p>
-      </div>
-      <div class="sources wide" data-reveal>
+    <section id="sources" class="sect" aria-labelledby="sources-title">
+      <div class="head" data-reveal><p class="kicker">07 — {t.sources.kicker}</p><div><h2 id="sources-title">{t.sources.title}</h2><p class="body-lg">{t.sources.body}</p></div></div>
+      <div class="sources" data-reveal>
         {t.sources.groups.map((g) => (
           <div class="source-group">
             <h3 class="mono-label">{g.title}</h3>
@@ -178,7 +126,7 @@ const nav = [
           </div>
         ))}
       </div>
-      <ul class="trust wide">
+      <ul class="trust">
         {t.sources.trust.map((x, i) => (
           <li data-reveal style={`--i:${i}`}>
             <span class="feature-icon"><Icon name={i === 0 ? 'lock' : 'shield'} /></span>
@@ -186,7 +134,7 @@ const nav = [
           </li>
         ))}
       </ul>
-      <section class="usage wide" data-reveal aria-labelledby="usage-title">
+      <section class="usage" data-reveal aria-labelledby="usage-title">
         <h3 id="usage-title">{t.sources.usage.title}</h3>
         <p class="usage-sub">{t.sources.usage.body}</p>
         <ul class="usage-stats">
@@ -227,7 +175,28 @@ const nav = [
       </section>
     </section>
 
-    <GetTangent t={t.get} />
+    </section>
+
+    <section id="get" class="sect" aria-labelledby="get-title">
+      <div id="download" class="band" data-reveal>
+        <canvas data-band aria-hidden="true"></canvas>
+        <div class="band-copy">
+          <p class="kicker">08 — {t.get.kicker}</p>
+          <h2 id="get-title">{t.get.title}</h2>
+          <p>{t.get.body}</p>
+          <a class="btn" href={release.dmgUrl} data-download>{d.button}</a>
+          <p class="band-version">{d.version} {release.version}</p>
+        </div>
+        <div class="band-price">
+          <p class="band-amount">US$0</p>
+          <ul>
+            <li>{d.requires.replace('{macos}', release.macos)}</li>
+            <li>{d.needs}</li>
+            <li>{d.first}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="final" aria-labelledby="final-title">
       <div class="final-inner" data-reveal>
@@ -243,52 +212,23 @@ const nav = [
 </Base>
 
 <script>
-  // How it works: one stage, four silent screen recordings. Plays the chosen one while the stage is on
-  // screen; stays still for "reduce motion" until the viewer presses play. Without JS all four show in a list.
-  const root = document.querySelector<HTMLElement>('[data-how]');
-  if (root) {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const vids = [...root.querySelectorAll<HTMLVideoElement>('.how-vid')];
-    const stage = root.querySelector<HTMLElement>('.how-stage')!;
-    const toggle = root.querySelector<HTMLButtonElement>('.how-toggle')!;
-    const caption = root.querySelector<HTMLElement>('.how-caption')!;
-    let current = 0;
-    let onScreen = false;
-    let wantsPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import '../lib/hero.js';
 
+  // How it works: four silent screen recordings, each beside its step. A clip plays while it is on screen;
+  // with "reduce motion" it stays still until the viewer presses play. Without JS each keeps its own controls.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.how-stage').forEach((stage) => {
+    const v = stage.querySelector('video')!, toggle = stage.querySelector<HTMLButtonElement>('.how-toggle')!;
+    let onScreen = false, wantsPlay = !reduced;
     const sync = () => {
-      const v = vids[current];
-      if (onScreen && wantsPlay) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
       const playing = onScreen && wantsPlay;
+      if (playing) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
       toggle.dataset.state = playing ? 'playing' : 'paused';
       toggle.setAttribute('aria-label', playing ? toggle.dataset.pause! : toggle.dataset.play!);
     };
-    const show = (i: number, user = false) => {
-      current = i;
-      if (user) wantsPlay = true;
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      vids.forEach((v, k) => { v.hidden = k !== i; if (k !== i) v.pause(); });
-      stage.setAttribute('aria-labelledby', tabs[i].id);
-      caption.textContent = tabs[i].querySelector('p')!.textContent;
-      vids[i].currentTime = 0;
-      sync();
-    };
-
-    vids.forEach((v) => (v.controls = false));
+    v.controls = false;
     stage.classList.add('is-ready');
-    show(0);
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(i, true));
-      t.addEventListener('keydown', (e) => {
-        const next = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        const target = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : next ? (i + next + tabs.length) % tabs.length : -1;
-        if (target < 0) return;
-        e.preventDefault();
-        tabs[target].focus();
-        show(target, true);
-      });
-    });
     toggle.addEventListener('click', () => { wantsPlay = !(onScreen && wantsPlay); sync(); });
     new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }, { threshold: 0.4 }).observe(stage);
-  }
+  });
 </script>
