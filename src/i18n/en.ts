@@ -25,12 +25,12 @@ export const en = {
   // Every call to action points at the download in the "Get Tangent" section
   cta: 'Download',
   hero: {
-    eyebrow: 'macOS app',
+    title: 'Point at it. Tell it what to change.',
     lede: 'Click any face, edge or hole and say what to change. The Agent knows exactly which part you mean, and every result is a measurable CAD version you can compare or roll back.',
     secondary: 'See how it works',
-    // Tangent has no model of its own: say what it needs before anything else
-    needs: 'Bring your own AI: works with Claude Code, Codex, Ollama or LM Studio on your Mac.',
-    scroll: 'Scroll to the next section',
+    // Under the fruit: what the pointer can do there, and the message it stands for
+    hint: 'Drag to rotate · click a face to cut it back',
+    say: 'cut this back 1.5 mm',
   },
   intro: {
     kicker: 'Why Tangent',
@@ -58,7 +58,6 @@ export const en = {
   how: {
     kicker: 'How it works',
     title: 'Start with a sentence, then point',
-    tablist: 'Steps',
     player: { play: 'Play video', pause: 'Pause video' },
     // Screen recordings of the app, silent: the poster is public/videos/<name>.jpg, the clip is <file> in the R2 bucket
     // (src/lib/media.ts); w and h = the video's size
@@ -103,32 +102,26 @@ export const en = {
     title: 'Built for parts, not pictures',
     items: [
       {
-        icon: 'select',
         title: 'Point at geometry',
         body: 'Click a face, edge or part and press ⌘L. It lands in your sentence, so the Agent knows exactly which one you mean.',
       },
       {
-        icon: 'versions',
         title: 'Every result is a version',
         body: 'Restore any version, branch from it, or compare it with the last one.',
       },
       {
-        icon: 'options',
         title: 'Questions with options',
         body: 'When a choice matters, the Agent asks and offers options you pick in one click.',
       },
       {
-        icon: 'pin',
         title: 'Annotations that stay',
         body: 'Pin notes to the model. The Agent acts on one when you mention it.',
       },
       {
-        icon: 'measure',
         title: 'Measure and inspect',
         body: 'Measure, section, x-ray and focus on any model.',
       },
       {
-        icon: 'book',
         title: 'CAD knowledge built in',
         body: 'Every model source gets the same bundled modeling knowledge.',
       },
