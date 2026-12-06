@@ -131,13 +131,15 @@ export function hero(sec) {
 
   return (t) => {
     const c = H.cv; if (!H.on || !c.clientWidth) return;
+    // on small screens, once it has arrived and nobody is turning it, every other frame is enough
+    if (c.clientWidth < 960 && H.smoke === null && !H.drag && (H.odd = !H.odd)) return;
     if (H.gl === undefined) { H.gl = init(c); if (H.gl) guard(H, c); } const gl = H.gl; if (!gl) return;
     const w = c.clientWidth, h = c.clientHeight; fit(c);
     const dt = Math.min(.05, t - (H.last || t)); H.last = t;
     // the arrival, in seconds since the first frame (none with reduced motion): the haze pours in, then the hologram is modelled
-    H.t0 ??= t; const ti = still ? 99 : t - H.t0, build = Math.max(0, Math.min(1, (ti - 1.2) / 5.5)); if (H.smoke === undefined) H.smoke = ti < 1 ? makeSmoke(gl, w / h) : null;
+    H.t0 ??= t; const ti = still ? 99 : t - H.t0, build = Math.max(0, Math.min(1, (ti - 1.2) / 5.5)); if (H.smoke === undefined) H.smoke = ti < 1 ? makeSmoke(gl, w / h, w < 960) : null;
     const ein = H.smoke ? Math.max(0, Math.min(1, (ti - 11) / 3)) : 1;
-    const wide = w > 900, cx = wide ? w * .72 : w * .5, cy = wide ? h * .47 : h * .25, R = wide ? h * .31 : w * .24;
+    const wide = w > 900, cx = wide ? w * .72 : w * .5, cy = wide ? h * .47 : h * .25, R = wide ? Math.min(h * .31, w * .2) : Math.min(w * .24, h * .16);
     // left alone it sways around the icon's own pose; a drag turns it freely and it eases back
     if (!H.drag) { const k = Math.min(1, dt * 1.4), sw = still ? 0 : 1; H.ay += (Math.sin(t * .25) * .45 * sw - H.ay) * k; H.ax += (Math.sin(t * .19) * .1 * sw - H.ax) * k; }
     const rx = M.TILT + H.ax, ry = M.SPIN + H.ay;

@@ -29,8 +29,8 @@ const FS = {
   grad: `void main() { o = vec4(texture(B, v).xy - vec2(texture(A, v + X).r - texture(A, v - X).r, texture(A, v + Y).r - texture(A, v - Y).r), 0., 1.); }`,
 };
 
-// asp: the hero's width over its height. Returns null where float targets cannot be drawn to (then there is no arrival).
-export function makeSmoke(gl, asp) {
+// asp: the hero's width over its height; lite: a coarser grid and fewer pressure passes, for phones and tablets. Returns null where float targets cannot be drawn to (then there is no arrival).
+export function makeSmoke(gl, asp, lite) {
   if (!gl.getExtension('EXT_color_buffer_float')) return null;
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
   const vs = sh(gl.VERTEX_SHADER, VS), P = {};
@@ -40,7 +40,7 @@ export function makeSmoke(gl, asp) {
     const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     const o = { t, f, w, h }; all.push(o); return o; };
   const pair = (w, h) => ({ a: tex(w, h), b: tex(w, h), swap() { [this.a, this.b] = [this.b, this.a]; } });
-  const H = 144, W = Math.round(Math.min(3, Math.max(.4, asp)) * H), V = pair(W, H), D = pair(W * 2, H * 2), PR = pair(W, H), DV = tex(W, H), CU = tex(W, H), px = [1 / W, 1 / H];
+  const H = lite ? 96 : 144, W = Math.round(Math.min(3, Math.max(.4, asp)) * H), V = pair(W, H), D = pair(W * 2, H * 2), PR = pair(W, H), DV = tex(W, H), CU = tex(W, H), px = [1 / W, 1 / H];
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   const run = (k, to, A, B, un) => { const q = P[k]; gl.useProgram(q.p);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B ? B.t : null); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t);
@@ -54,10 +54,10 @@ export function makeSmoke(gl, asp) {
       gl.disable(gl.BLEND); dt = Math.min(dt, 1 / 50) || 1 / 60;
       const POUR = 6.5, flow = Math.min(1, t / .5) * Math.min(1, Math.max(0, (POUR - t) / 1.5));
       if (flow > 0) { const sway = Math.sin(t * 2.3) * .004 + Math.sin(t * 5.3) * .003;
-        run('splat', V.b, V.a, null, { at: [.5 + sway, .965], val: [sway * 2500, -170 * flow, 0], rad: .0007, asp }); V.swap();
+        run('splat', V.b, V.a, null, { at: [.5 + sway, .965], val: [sway * 2500, -1.18 * H * flow, 0], rad: .0007, asp }); V.swap();
         run('splat', D.b, D.a, null, { at: [.5 + sway, 1], val: [1.3 * flow, 0, 0], rad: .0005, asp }); D.swap(); }
       run('curl', CU, V.a); run('vort', V.b, V.a, CU, { dt, curl: 14 }); V.swap();
-      run('div', DV, V.a); for (let i = 0; i < 18; i++) { run('pres', PR.b, PR.a, DV); PR.swap(); }
+      run('div', DV, V.a); for (let i = 0; i < (lite ? 10 : 18); i++) { run('pres', PR.b, PR.a, DV); PR.swap(); }
       run('grad', V.b, PR.a, V.a); V.swap();
       run('advect', V.b, V.a, V.a, { dt, keep: .997, grow: 0 }); V.swap();
       run('advect', D.b, V.a, D.a, { dt, keep: 1, grow: Math.max(0, t - 3.5) * .8 }); D.swap();

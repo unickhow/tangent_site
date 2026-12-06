@@ -280,7 +280,7 @@ p { text-wrap: pretty; }
 .kicker, .mono-label {
   font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
 }
-@media (max-width: 760px) { .hero-ask { display: none; } }
+@media (max-width: 900px) { .hero-ask { display: none; } }
 /* Arrival: the words come up slowly, one after another, while the haze pours in and the fruit is modelled (lib/hero.js) */
 @keyframes hero-in { from { opacity: 0; transform: translateY(20px); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -288,7 +288,7 @@ p { text-wrap: pretty; }
   .hero-copy > :nth-child(2) { --i: 1; } .hero-copy > :nth-child(3) { --i: 2; } .hero-copy > :nth-child(4) { --i: 3; } .hero-ask { --i: 20; }
 }
 /* Narrow: the fruit sits in the top half (lib/hero.js), the words under it */
-@media (max-width: 900px) { .hero-body { align-items: end; padding-bottom: 48px; } }
+@media (max-width: 900px) { .hero-body { flex-direction: column; flex-wrap: nowrap; align-items: start; justify-content: end; padding-bottom: 48px; } }
 
 /* ---------- Launch (tangent LaunchScreen, timings in LaunchMark.astro) ---------- */
 .launch-mark path { transform-box: view-box; }
