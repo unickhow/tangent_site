@@ -1,13 +1,13 @@
 {
-  "version": "0.20.0",
-  "notes": "Tangent now checks every model for parts that overlap. When it finds one the code doesn't mark as intended, the Agent gets one chance to fix it: the first result stays in History, and a line under the reply says what happened. Intended overlaps such as press fits are kept. The Agent also checks the dimensions you give it in its code. The \"Self-check after changes\" setting is gone, because it never did anything.",
-  "notes_zh_tw": "現在每次建模後，Tangent 都會檢查零件之間有沒有重疊。發現沒標記為刻意的重疊時，Agent 會修正一次，第一版仍留在「歷史」裡，回覆下方會說明結果；壓入配合這類刻意的重疊會保留。Agent 也會在程式裡驗證你給的尺寸。設定裡的「修改後自我檢查」已移除，因為它其實沒有作用。",
-  "pub_date": "2026-12-04T17:05:55Z",
+  "version": "0.20.1",
+  "notes": "The Agent's built-in modeling knowledge now tracks text-to-cad 0.11.23. Its content is the same as before, so nothing changes in how Tangent works.",
+  "notes_zh_tw": "Agent 內建的建模知識已對齊 text-to-cad 0.11.23。建模內容和上一版相同，使用上沒有差別。",
+  "pub_date": "2026-12-07T15:30:48Z",
   "minimum_system_version": "12.0",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVUxxYldFVGx4REhJcDFhRG9jYW5DbCtFQUcwTVZLODAxNkFJVWs3azdudFNjeU84QVdXbWhWbkNSam9oNkJiODcwbUtZRlZGS2tMSm5XeWhCZTkwT3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDAzOTE0CWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4yMC4wCm55b0NEcUFGQjloQXZmMGRNcjFkM05BYVN0NEIzZ2xtQ1dGNjEvYm5CSlZBWm1sYXFtV2NqSTZnb2xXcWx4RTYvUTBMT3BWWFBLelp4dWE3NHozVURnPT0K",
-      "url": "https://download.nicraft.co/tangent/Tangent_0.20.0_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVU5OSHZSWEhObk1xbkFrdUVHRSs5bGJ0cFVQMkxkeWR2UHBObGxFZEZjQjhkai9aNHlWcVdySlorZFNxZnhPdEg5MzIzSkd3b2VNQ3JaK1B2dDcvMlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjU3Mzk2CWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4yMC4xClJYUFl3OW5iaHlXa3lTRG1tU2NEbzBTQWZvQnpmSnBWSERlRXA4U3NCcHIzUHpiSnZnTTRuODFESi9FRXNJUDYycmgvdEtoT1psM1ZmbnpkS3NRdkR3PT0K",
+      "url": "https://download.nicraft.co/tangent/Tangent_0.20.1_aarch64.app.tar.gz"
     }
   }
 }
