@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-19
+updated: 2026-12-08
 ---
 
 This Privacy Policy explains what information Nicraft (“we”, “us”) handles when you use the Tangent app for macOS (“Tangent” or “the app”), visit this website (tangent.nicraft.co), download Tangent, or update it. Tangent is still growing, so this policy is written to cover the whole product, not only today’s features. When a new feature changes what we handle, we update this policy before that feature ships.
@@ -61,6 +61,7 @@ The model code the Agent writes is run in a sandbox on your Mac without network 
 
 - **Website.** We use Microsoft Clarity to understand how visitors use this site. Clarity sets cookies and records how you interact with pages, such as clicks, scrolling and mouse movement, along with your device and browser type and approximate location; text you type into forms is masked. Microsoft processes this data under its own privacy statement. If you pick a theme, your browser remembers it in its own storage; it isn’t sent to us. Our hosting provider processes the technical data needed to deliver pages and keep the site secure, such as your IP address, browser type and the pages requested.
 - **Downloads.** The installer and update files are served from download.nicraft.co, and the demo videos on this site from static.nicraft.co. Our storage provider processes the technical data needed to deliver them and keep the service secure, such as your IP address and the file requested. We don’t ask for your email address or an account to download Tangent.
+- **Badges.** The “Featured on” images at the foot of our pages load from the site that awards them, currently maczone.app. As with any request, that site receives technical data such as your IP address and browser type, under its own privacy terms.
 
 ## 6. Service providers
 
