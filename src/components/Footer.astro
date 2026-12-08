@@ -6,6 +6,17 @@ import type { Dict } from '../i18n/en';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const year = 2026;
+// "Featured on" badges, shown side by side: add the next one here.
+const badges = [
+  {
+    href: 'https://maczone.app/apps/tangent?ref=badge',
+    alt: 'Featured on MacZone',
+    light: 'https://maczone.app/badge.svg?theme=light',
+    dark: 'https://maczone.app/badge.svg?theme=dark',
+    width: 200,
+    height: 54,
+  },
+];
 ---
 <footer class="site-footer">
   <div class="footer-row">
@@ -17,6 +28,18 @@ const year = 2026;
       <button type="button" data-cookie-settings>{t.footer.cookies}</button>
       <a href="mailto:contact@nicraft.co">{t.footer.contact}contact@nicraft.co</a>
     </nav>
+    {/* Two images, not <picture>: the header switch can force a theme the OS doesn't have. The hidden lazy one isn't fetched. */}
+    <ul class="footer-badges">
+      {badges.map((b) => (
+        <li>
+          <a href={b.href} target="_blank">
+            {(['light', 'dark'] as const).map((theme) => (
+              <img class={`badge-${theme}`} src={b[theme]} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
+            ))}
+          </a>
+        </li>
+      ))}
+    </ul>
     <nav aria-label={t.footer.more.label} class="footer-more">
       <span class="mono-label">{t.footer.more.label}</span>
       {t.footer.more.items.map((p) => (

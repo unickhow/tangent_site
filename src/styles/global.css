@@ -531,6 +531,23 @@ h3 { font-size: 1.08rem; letter-spacing: -0.012em; line-height: 1.3; }
 .footer-links button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 .footer-links :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
 /* The parent brand sits under the product in its own deep-blue band with the rough paper grain of the nicraft site: one level up, not another app in the list. */
+.footer-badges { display: flex; flex-wrap: wrap; gap: 12px; padding-block: 12px; }
+.footer-badges .badge-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .footer-badges .badge-light { display: none; }
+  :root:not([data-theme='light']) .footer-badges .badge-dark { display: block; }
+}
+:root[data-theme='dark'] .footer-badges .badge-light { display: none; }
+:root[data-theme='dark'] .footer-badges .badge-dark { display: block; }
+/* Wide screens: the badges balance the brand block from the right, above the divider */
+@media (min-width: 721px) {
+  .footer-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
+  .footer-row > * { grid-column: 1; }
+  .footer-row > .footer-badges { grid-area: 1 / 2 / span 3; align-self: center; justify-content: flex-end; max-width: 424px; }
+  .footer-row > .footer-more { grid-column: 1 / -1; }
+  /* Three or more don't fit beside the brand block: they take their own row instead */
+  .footer-row > .footer-badges:has(li:nth-child(3)) { grid-area: auto; grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+}
 .footer-parent { background-color: #13419a; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.34' numOctaves='2' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.15 0 0 0 -0.05'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.23 0 0 0 -0.08'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='p' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.05 0 0 0 -0.02'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"); color: #fff; padding: 28px var(--gutter); }
 .parent-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; max-width: 1280px; margin: 0 auto; }
 .parent-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
