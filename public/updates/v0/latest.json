@@ -1,13 +1,13 @@
 {
-  "version": "0.20.1",
-  "notes": "The Agent's built-in modeling knowledge now tracks text-to-cad 0.11.23. Its content is the same as before, so nothing changes in how Tangent works.",
-  "notes_zh_tw": "Agent 內建的建模知識已對齊 text-to-cad 0.11.23。建模內容和上一版相同，使用上沒有差別。",
-  "pub_date": "2026-12-07T15:30:48Z",
+  "version": "0.20.2",
+  "notes": "Tangent now checks for updates every time it opens, and the notice that one is downloaded stays for 30 seconds.\nFixes: a change that starts with a selected part is now titled with the part’s name; times in the English interface are in English; the home screen no longer says “can’t confirm” for Claude Code and Codex when they are signed in, or for Ollama and LM Studio when they are connected.",
+  "notes_zh_tw": "Tangent 現在每次開啟都會檢查更新，下載完成的通知會停留 30 秒，不容易錯過。\n修正：從點選的部位開始的修改，版本標題會顯示部位名稱；英文介面的時間改用英文格式；已登入的 Claude Code 與 Codex，以及已連線的 Ollama 與 LM Studio，首頁不再顯示「無法確認」。",
+  "pub_date": "2026-12-08T04:28:42Z",
   "minimum_system_version": "12.0",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVU5OSHZSWEhObk1xbkFrdUVHRSs5bGJ0cFVQMkxkeWR2UHBObGxFZEZjQjhkai9aNHlWcVdySlorZFNxZnhPdEg5MzIzSkd3b2VNQ3JaK1B2dDcvMlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjU3Mzk2CWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4yMC4xClJYUFl3OW5iaHlXa3lTRG1tU2NEbzBTQWZvQnpmSnBWSERlRXA4U3NCcHIzUHpiSnZnTTRuODFESi9FRXNJUDYycmgvdEtoT1psM1ZmbnpkS3NRdkR3PT0K",
-      "url": "https://download.nicraft.co/tangent/Tangent_0.20.1_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVUF4SnZQMUYwRnlhVUxIQVZwNDR2cWdEUXRWbGxQZnZEUE1UcUJDcXU3WE5MeTR6bjBjNlZFZnNyNmp6S3ZXSnVyUXZTYjkybE1wUWprSTljZmt1cUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA0MDgyCWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4yMC4yCmNpb1QzMklYQ2llbUlVVk5aZC9LckQyQ251OUJJNVp1SHY2YXR3YXJKb2lkNTJkZE1aVVBXaXQraXJhZW5wbDdhZzQ3RWVpcFhBY1J4TG41QzEzdENnPT0K",
+      "url": "https://download.nicraft.co/tangent/Tangent_0.20.2_aarch64.app.tar.gz"
     }
   }
 }
