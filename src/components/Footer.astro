@@ -16,6 +16,15 @@ const badges = [
     width: 200,
     height: 54,
   },
+  {
+    href: 'https://www.producthunt.com/products/tangent-4?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-tangent-4',
+    rel: 'noopener noreferrer',
+    alt: 'Tangent - Point at a part and tell the Agent what to change | Product Hunt',
+    light: 'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1323069&theme=light&t=1796705313917',
+    dark: 'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1323069&theme=dark&t=1796705317784',
+    width: 250,
+    height: 54,
+  },
 ];
 ---
 <footer class="site-footer">
@@ -32,7 +41,7 @@ const badges = [
     <ul class="footer-badges">
       {badges.map((b) => (
         <li>
-          <a href={b.href} target="_blank">
+          <a href={b.href} target="_blank" rel={b.rel}>
             {(['light', 'dark'] as const).map((theme) => (
               <img class={`badge-${theme}`} src={b[theme]} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
             ))}

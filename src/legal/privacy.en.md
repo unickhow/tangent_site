@@ -61,7 +61,7 @@ The model code the Agent writes is run in a sandbox on your Mac without network 
 
 - **Website.** We use Microsoft Clarity to understand how visitors use this site. Clarity sets cookies and records how you interact with pages, such as clicks, scrolling and mouse movement, along with your device and browser type and approximate location; text you type into forms is masked. Microsoft processes this data under its own privacy statement. If you pick a theme, your browser remembers it in its own storage; it isn’t sent to us. Our hosting provider processes the technical data needed to deliver pages and keep the site secure, such as your IP address, browser type and the pages requested.
 - **Downloads.** The installer and update files are served from download.nicraft.co, and the demo videos on this site from static.nicraft.co. Our storage provider processes the technical data needed to deliver them and keep the service secure, such as your IP address and the file requested. We don’t ask for your email address or an account to download Tangent.
-- **Badges.** The “Featured on” images at the foot of our pages load from the site that awards them, currently maczone.app. As with any request, that site receives technical data such as your IP address and browser type, under its own privacy terms.
+- **Badges.** The badge images at the foot of our pages load from the sites they link to, currently maczone.app and producthunt.com. As with any request, those sites receive technical data such as your IP address and browser type, and may set cookies, under their own privacy terms.
 
 ## 6. Service providers
 

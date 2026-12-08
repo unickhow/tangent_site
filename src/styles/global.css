@@ -540,10 +540,10 @@ h3 { font-size: 1.08rem; letter-spacing: -0.012em; line-height: 1.3; }
 :root[data-theme='dark'] .footer-badges .badge-light { display: none; }
 :root[data-theme='dark'] .footer-badges .badge-dark { display: block; }
 /* Wide screens: the badges balance the brand block from the right, above the divider */
-@media (min-width: 721px) {
+@media (min-width: 900px) {
   .footer-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
   .footer-row > * { grid-column: 1; }
-  .footer-row > .footer-badges { grid-area: 1 / 2 / span 3; align-self: center; justify-content: flex-end; max-width: 424px; }
+  .footer-row > .footer-badges { grid-area: 1 / 2 / span 3; align-self: center; justify-content: flex-end; max-width: 462px; }
   .footer-row > .footer-more { grid-column: 1 / -1; }
   /* Three or more don't fit beside the brand block: they take their own row instead */
   .footer-row > .footer-badges:has(li:nth-child(3)) { grid-area: auto; grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
