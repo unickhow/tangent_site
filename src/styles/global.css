@@ -227,6 +227,22 @@ p { text-wrap: pretty; }
 .site-header.at-hero .site-nav { display: none; }
 .site-header.at-hero .header-actions { margin-left: auto; }
 
+/* Chromium: the pill is a real lens (lib/liquid-backdrop.ts). The page shows through, so the words get a halo and the
+   switches a plate, in --pane: the hero's colour at the top, the page's once stuck. */
+.site-header[data-real-glass]:not(.at-hero) {
+  --pane: var(--hero);
+  border-color: transparent; background: color-mix(in srgb, var(--pane) 60%, transparent);
+  -webkit-backdrop-filter: none; backdrop-filter: url(#bar-glass) saturate(1.35);
+  box-shadow:
+    0 0 0 1px light-dark(rgb(10 10 10 / 0.08), rgb(0 0 0 / 0.55)),
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.12)),
+    inset 0 1.5px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.2));
+}
+.site-header.is-stuck[data-real-glass]:not(.at-hero) { --pane: var(--bg); }
+.site-header[data-real-glass]:not(.at-hero) :is(.brand, .site-nav a) { text-shadow: 0 0 2px var(--pane), 0 0 4px var(--pane), 0 0 8px var(--pane); }
+.site-header.is-stuck[data-real-glass]:not(.at-hero) .site-nav a { color: var(--fg); }
+.site-header[data-real-glass]:not(.at-hero) :is(.seg, .theme-switch) { background: color-mix(in srgb, var(--pane) 70%, transparent); }
+
 /* Measured with the English labels, the longest: the nav needs 1001px, the button 520px */
 @media (max-width: 1000px) { .site-nav { display: none; } .site-nav + .header-actions { margin-left: auto; } }
 @media (max-width: 519px) { .site-header .btn { display: none; } }

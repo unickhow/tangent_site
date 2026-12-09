@@ -92,7 +92,7 @@ const jsonLd = page !== 'home' ? null : {
     <slot />
     <script>
       import { getConsent } from '@nicraft/cookie-consent';
-      import { liquidBackdrop } from '../lib/liquid-backdrop';
+      import { liquidBackdrop, liquidLens } from '../lib/liquid-backdrop';
 
       // The banner only records the choice; Clarity (the one cookie-setting script) loads only after Accept.
       const el = document.querySelector('nicraft-cookie-consent')!;
@@ -100,6 +100,8 @@ const jsonLd = page !== 'home' ? null : {
       // Instead the banner's CSS glass gets a real lens in Chromium (live page, bent by an SVG displacement
       // map); other browsers keep frosted glass. See lib/liquid-backdrop.ts.
       liquidBackdrop(el);
+      const bar = document.querySelector<HTMLElement>('.site-header');
+      if (bar) liquidLens(bar, 'bar-glass', 18, 4, 0.35);
 
       let loaded = false;
       const loadClarity = () => {
