@@ -1,13 +1,13 @@
 {
-  "version": "0.20.2",
-  "notes": "Tangent now checks for updates every time it opens, and the notice that one is downloaded stays for 30 seconds.\nFixes: a change that starts with a selected part is now titled with the part’s name; times in the English interface are in English; the home screen no longer says “can’t confirm” for Claude Code and Codex when they are signed in, or for Ollama and LM Studio when they are connected.",
-  "notes_zh_tw": "Tangent 現在每次開啟都會檢查更新，下載完成的通知會停留 30 秒，不容易錯過。\n修正：從點選的部位開始的修改，版本標題會顯示部位名稱；英文介面的時間改用英文格式；已登入的 Claude Code 與 Codex，以及已連線的 Ollama 與 LM Studio，首頁不再顯示「無法確認」。",
-  "pub_date": "2026-12-08T04:28:42Z",
+  "version": "0.21.0",
+  "notes": "The model menu by the message box now shows the exact model version each CLI uses, has a search across every connection's models, and lists your sources as a column of icons, so adding more never crowds it. Reasoning effort is a slider.\nNew source: Antigravity CLI (agy) can be brought in. It reads text only, runs with no tools, and Tangent stops a turn if it tries to use one.",
+  "notes_zh_tw": "訊息框旁的模型選單現在會顯示每個 CLI 實際使用的模型版本，可搜尋所有連線的模型，來源改為左側一排圖示，之後新增再多也不會擠。推理強度改用滑桿調整。\n新來源：可以加入 Antigravity CLI（agy）。它只讀文字、不帶任何工具執行，若試圖使用工具，Tangent 會停止這一輪。",
+  "pub_date": "2026-12-23T04:00:58Z",
   "minimum_system_version": "12.0",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVUF4SnZQMUYwRnlhVUxIQVZwNDR2cWdEUXRWbGxQZnZEUE1UcUJDcXU3WE5MeTR6bjBjNlZFZnNyNmp6S3ZXSnVyUXZTYjkybE1wUWprSTljZmt1cUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA0MDgyCWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4yMC4yCmNpb1QzMklYQ2llbUlVVk5aZC9LckQyQ251OUJJNVp1SHY2YXR3YXJKb2lkNTJkZE1aVVBXaXQraXJhZW5wbDdhZzQ3RWVpcFhBY1J4TG41QzEzdENnPT0K",
-      "url": "https://download.nicraft.co/tangent/Tangent_0.20.2_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVm9SMVJmZ3NpVUF2SVhrMHBVY2Z5aDRXbGZqbEo1SlBIb0RmOVg3U3RyT000RC8vdENPcnE5U1FIanp3VThyMmJzTHBDZXBZYy9pOWs5eGFYU2xuNXZYRERzcGwxQkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTk4NDA4CWZpbGU6VGFuZ2VudC5hcHAudGFyLmd6CXZlcnNpb246MC4yMS4wCm1oNEljWGlMSVZWQkpLdlFReVhDK3VyZEtsNjhIVEFJV3RHVnZXVGtlYnozZlZ2SEt1MmloMjZoK2VoRGthUDdZQzZCcWNpZEt3aGZJK3lYNEt3NEFnPT0K",
+      "url": "https://download.nicraft.co/tangent/Tangent_0.21.0_aarch64.app.tar.gz"
     }
   }
 }
